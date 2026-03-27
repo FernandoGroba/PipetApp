@@ -1,0 +1,60 @@
+┌─────────────────────────────────┐
+│     PRESENTACIÓN (templates)    	│  ← solo HTML/Jinja2
+├─────────────────────────────────┤
+│   LÓGICA DE NEGOCIO             	│
+│   /routes  → Blueprints           │  ← recibe el request
+│   /models  → Usuario, Mascota   	│  ← entidades del dominio
+│   /services→ auth, pipeta       	│  ← reglas de negocio
+├─────────────────────────────────┤
+│   DATOS                           │
+│   /services→ SQL (INSERT/SELECT)	│  ← consultas
+│   db_service.py → conexión      	│  ← conexión MySQL
+└─────────────────────────────────┘
+
+/PIPETAPP
+├── .env
+├── .gitignore
+├── app.py          ← punto de entrada único
+├── schema.sql
+├── requirements.txt
+└── /app
+    ├── __init__.py
+    ├── config.py
+    ├── /models
+    │   ├── usuario.py  ✅
+    │   └── mascota.py  ✅
+    ├── /routes
+    │   ├── auth_routes.py   ← acá va auth_controller.py renombrado
+    │   └── pet_routes.py    ← nuevo
+    ├── /services
+    │   ├── db_service.py    ← viene de /db/database.py
+    │   ├── auth_service.py  ← nuevo (lógica SQL de usuarios)
+    │   └── pet_service.py   ← nuevo (lógica SQL de mascotas)
+    ├── /static              ← mover desde la raíz
+    └── /templates           ← mover desde la raíz
+
+
+¿Qué más va en la capa de datos además de la conexión?
+Todo lo que toca la base de datos directamente:
+
+Las consultas SQL (SELECT, INSERT, etc.)
+Los archivos auth_service.py y pet_service.py que estamos construyendo
+El db_service.py con la conexión
+
+└─────────────────────────────────┘
+¿Agregar mascota va en lógica de negocio o datos?
+Ambas capas participan, pero con responsabilidades distintas:
+
+Lógica de negocio → valida que los datos sean correctos (¿viene el peso? ¿es un número positivo? ¿la fecha no es futura?)
+Datos → ejecuta el INSERT en la base de datos
+
+La ruta llama al service, el service valida y luego persiste.ç
+
+└─────────────────────────────────┘
+¿Listar mascotas va en lógica de negocio o datos?
+Igual que agregar — ambas:
+
+Datos → el SELECT que trae las filas de la BD
+Lógica de negocio → convierte esas filas en objetos Mascota y calcula proxima_pipeta, dias_restantes, etc.
+
+└─────────────────────────────────┘
