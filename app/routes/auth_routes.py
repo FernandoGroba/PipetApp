@@ -35,7 +35,7 @@ def login():
         if usuario_encontrado:
             session['user_id'] = usuario_encontrado['id']
             session['username'] = usuario_encontrado['username']
-            return redirect(url_for('dashboard')) # O 'main.dashboard' si lo mueves
+            return redirect(url_for('pet.dashboard')) # O 'main.dashboard' si lo mueves
         else:
             return 'Email o contraseña no encontrada'
     return render_template('login.html')
