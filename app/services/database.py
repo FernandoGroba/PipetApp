@@ -1,14 +1,15 @@
 import mysql.connector
 from mysql.connector import Error
+from app.config import Config
 
 class Database:
     def __init__(self):
         self.config = {
-            'host':'localhost',
-            'port': 3307,
-            'user':'root',
-            'password':'',
-            'database':'pipetapp',
+            'host':'127.0.0.1',
+            'port': Config.DB_PORT,
+            'user':Config.DB_USER,
+            'password':Config.DB_PASSWORD,
+            'database':Config.DB_NAME,
 
         }
 
@@ -16,7 +17,7 @@ class Database:
 
         try:
             return mysql.connector.connect(**self.config)
-        except Error as e:
+        except mysql.connector.Error as e:
             print(f"DEBUG: Error de conexión -> {e}") 
             return None
 
